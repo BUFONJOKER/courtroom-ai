@@ -5,15 +5,15 @@ from langchain_core.documents import Document
 from langchain_chroma import Chroma
 from langchain_openai import OpenAIEmbeddings
 # from dotenv import load_dotenv
-from config import settings
-
+from config import get_settings
+from langchain_core.vectorstores import VectorStoreRetriever
 
 # Load all the pdfs in the data folder
 def load_pdfs_from_folder(folder_path: str) -> list[str]:
     """
     Load all the PDF files from the specified folder and return their paths.
     """
-    pdf_files = []
+    pdf_files: list[str] = []
     for file in os.listdir(folder_path):
         if file.endswith(".pdf"):
             pdf_files.append(os.path.join(folder_path, file))
@@ -25,13 +25,13 @@ def load_and_split_pdfs(pdf_files: list[str]) -> list[Document]:
     """
     Load and split the provided PDF files into chunks of text.
     """
-    chunks = []
+    chunks: list[Document] = []
     text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
 
     for pdf_file in pdf_files:
 
         reader = PdfReader(pdf_file)
-        documents = []
+        documents: list[Document] = []
 
         for page_num, page in enumerate(reader.pages):
             text = page.extract_text() or ""
@@ -51,18 +51,19 @@ def load_and_split_pdfs(pdf_files: list[str]) -> list[Document]:
 
 def create_retriever_from_texts(
     chunks : list[Document], persist_directory : str ="rag/chroma_db", collection_name : str ="courtroom_ai"
-) -> Chroma:
+) -> VectorStoreRetriever:
     """
     Create a retriever from the provided chunks and persist it to the specified directory.
     """
+    settings = get_settings()  # Use the settings from config.py
     embeddings = OpenAIEmbeddings(
         model="text-embedding-3-small",
-        api_key=settings.openai_api_key.get_secret_value(),
+        api_key=settings.openai_api_key,
     )
 
     vectorstore = Chroma.from_documents(
         documents=chunks,
-        embedding=embeddings,
+        embedding_function=embeddings,
         persist_directory=persist_directory,
         collection_name=collection_name,
     )
@@ -75,20 +76,21 @@ def create_retriever_from_texts(
 # write code to use embeddings if the vectorstore already exists, else create a new one
 def get_retriever(
     chunks : list[Document], persist_directory : str ="rag/chroma_db", collection_name : str ="courtroom_ai"
-) -> Chroma:
+) -> VectorStoreRetriever:
     """
     Get a retriever from the vectorstore if it exists, else create a new one from the provided chunks.
     """
     try:
         # Try to load the existing vectorstore
+        settings = get_settings()
         embeddings = OpenAIEmbeddings(
             model="text-embedding-3-small",
-            api_key=settings.openai_api_key.get_secret_value(),
+            api_key=settings.openai_api_key,
         )
         vectorstore = Chroma(
             persist_directory=persist_directory,
             collection_name=collection_name,
-            embedding=embeddings,
+            embedding_function=embeddings,
         )
         return vectorstore.as_retriever(search_kwargs={"k": 4})
     except Exception as e:
@@ -102,14 +104,15 @@ if __name__ == "__main__":
     folder_path = "rag/data"
     pdf_files = load_pdfs_from_folder(folder_path)
     chunks = load_and_split_pdfs(pdf_files)
-    retriever = get_retriever(chunks)
+    print(f"Loaded and split {len(chunks)} chunks from {len(pdf_files)} PDF files.")
+    # retriever = get_retriever(chunks)
 
-    # Test the retriever
-    query = "What is the document about?"
-    docs = retriever.invoke(query)
+    # # Test the retriever
+    # query = "What is the document about?"
+    # docs = retriever.invoke(query)
 
-    print(f"Query: {query}")
-    for i, doc in enumerate(docs):
-        print(f"\nDocument {i + 1}:")
-        print(f"Source: {doc.metadata['source']}, Page: {doc.metadata['page']}")
-        print(f"Content: {doc.page_content[:500]}...")  # Print first 500 characters
+    # print(f"Query: {query}")
+    # for i, doc in enumerate(docs):
+    #     print(f"\nDocument {i + 1}:")
+    #     print(f"Source: {doc.metadata['source']}, Page: {doc.metadata['page']}")
+    #     print(f"Content: {doc.page_content[:500]}...")  # Print first 500 characters
