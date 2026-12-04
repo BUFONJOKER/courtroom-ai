@@ -4,12 +4,15 @@ import os
 from langchain_core.documents import Document
 from langchain_chroma import Chroma
 from langchain_openai import OpenAIEmbeddings
-from dotenv import load_dotenv
+# from dotenv import load_dotenv
 from config import settings
 
 
 # Load all the pdfs in the data folder
-def load_pdfs_from_folder(folder_path):
+def load_pdfs_from_folder(folder_path: str) -> list[str]:
+    """
+    Load all the PDF files from the specified folder and return their paths.
+    """
     pdf_files = []
     for file in os.listdir(folder_path):
         if file.endswith(".pdf"):
@@ -17,9 +20,12 @@ def load_pdfs_from_folder(folder_path):
     return pdf_files
 
 
-def load_and_split_pdfs(pdf_files):
 
-    all_texts = []
+def load_and_split_pdfs(pdf_files: list[str]) -> list[Document]:
+    """
+    Load and split the provided PDF files into chunks of text.
+    """
+    chunks = []
     text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
 
     for pdf_file in pdf_files:
@@ -38,22 +44,24 @@ def load_and_split_pdfs(pdf_files):
                 )
 
         texts = text_splitter.split_documents(documents)
-        all_texts.extend(texts)
+        chunks.extend(texts)
 
-    return all_texts
+    return chunks
 
 
 def create_retriever_from_texts(
-    all_texts, persist_directory="rag/chroma_db", collection_name="courtroom_ai"
-):
-
+    chunks : list[Document], persist_directory : str ="rag/chroma_db", collection_name : str ="courtroom_ai"
+) -> Chroma:
+    """
+    Create a retriever from the provided chunks and persist it to the specified directory.
+    """
     embeddings = OpenAIEmbeddings(
         model="text-embedding-3-small",
         api_key=settings.openai_api_key.get_secret_value(),
     )
 
     vectorstore = Chroma.from_documents(
-        documents=all_texts,
+        documents=chunks,
         embedding=embeddings,
         persist_directory=persist_directory,
         collection_name=collection_name,
@@ -66,8 +74,11 @@ def create_retriever_from_texts(
 
 # write code to use embeddings if the vectorstore already exists, else create a new one
 def get_retriever(
-    all_texts, persist_directory="rag/chroma_db", collection_name="courtroom_ai"
-):
+    chunks : list[Document], persist_directory : str ="rag/chroma_db", collection_name : str ="courtroom_ai"
+) -> Chroma:
+    """
+    Get a retriever from the vectorstore if it exists, else create a new one from the provided chunks.
+    """
     try:
         # Try to load the existing vectorstore
         embeddings = OpenAIEmbeddings(
@@ -83,15 +94,15 @@ def get_retriever(
     except Exception as e:
         # If it doesn't exist, create a new one
         return create_retriever_from_texts(
-            all_texts, persist_directory, collection_name
+            chunks, persist_directory, collection_name
         )
 
 
 if __name__ == "__main__":
     folder_path = "rag/data"
     pdf_files = load_pdfs_from_folder(folder_path)
-    all_texts = load_and_split_pdfs(pdf_files)
-    retriever = get_retriever(all_texts)
+    chunks = load_and_split_pdfs(pdf_files)
+    retriever = get_retriever(chunks)
 
     # Test the retriever
     query = "What is the document about?"
