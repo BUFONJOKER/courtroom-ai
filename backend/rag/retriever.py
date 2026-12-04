@@ -5,8 +5,8 @@ from langchain_core.documents import Document
 from langchain_chroma import Chroma
 from langchain_openai import OpenAIEmbeddings
 from dotenv import load_dotenv
+from config import settings
 
-load_dotenv()
 
 # Load all the pdfs in the data folder
 def load_pdfs_from_folder(folder_path):
@@ -47,7 +47,10 @@ def create_retriever_from_texts(
     all_texts, persist_directory="rag/chroma_db", collection_name="courtroom_ai"
 ):
 
-    embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
+    embeddings = OpenAIEmbeddings(
+        model="text-embedding-3-small",
+        api_key=settings.openai_api_key.get_secret_value(),
+    )
 
     vectorstore = Chroma.from_documents(
         documents=all_texts,
@@ -60,13 +63,17 @@ def create_retriever_from_texts(
 
     return retriever
 
+
 # write code to use embeddings if the vectorstore already exists, else create a new one
 def get_retriever(
     all_texts, persist_directory="rag/chroma_db", collection_name="courtroom_ai"
 ):
     try:
         # Try to load the existing vectorstore
-        embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
+        embeddings = OpenAIEmbeddings(
+            model="text-embedding-3-small",
+            api_key=settings.openai_api_key.get_secret_value(),
+        )
         vectorstore = Chroma(
             persist_directory=persist_directory,
             collection_name=collection_name,
@@ -78,6 +85,7 @@ def get_retriever(
         return create_retriever_from_texts(
             all_texts, persist_directory, collection_name
         )
+
 
 if __name__ == "__main__":
     folder_path = "rag/data"
