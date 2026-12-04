@@ -9,3 +9,7 @@ wheels/
 # Virtual environments
 .venv
 .env
+# include pngs and jpgs
+*.png
+*.jpg
+*.jpeg
