@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "charset-normalizer>=3.5.3",
+    "confident-trace>=0.1.16",
     "deepeval>=4.3.7",
     "ipykernel>=7.4.0",
     "ipywidgets>=8.1.9",
@@ -13,6 +14,8 @@ dependencies = [
     "langchain-core>=1.9.0",
     "langchain-openai>=1.8.6",
     "langchain-text-splitters>=1.2.0",
+    "portalocker[win32]>=4.4.2",
     "pydantic-settings>=2.16.4",
     "pypdf>=7.2.0",
+    "pywin32>=312",
 ]

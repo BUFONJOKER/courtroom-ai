@@ -106,19 +106,19 @@ def build_retriever_from_folder(folder_path: str = "rag/data"):
     retriever = get_retriever(chunks)
     return retriever
 
-# if __name__ == "__main__":
-#     folder_path = "rag/data"
-#     pdf_files = load_pdfs_from_folder(folder_path)
-#     chunks = load_and_split_pdfs(pdf_files)
-#     # print(f"Loaded and split {len(chunks)} chunks from {len(pdf_files)} PDF files.")
-#     retriever = get_retriever(chunks)
+if __name__ == "__main__":
+    folder_path = "rag/data"
+    pdf_files = load_pdfs_from_folder(folder_path)
+    chunks = load_and_split_pdfs(pdf_files)
+    # print(f"Loaded and split {len(chunks)} chunks from {len(pdf_files)} PDF files.")
+    retriever = get_retriever(chunks)
 
-#     # Test the retriever
-#     query = "What is the document about?"
-#     docs = retriever.invoke(query)
+    # Test the retriever
+    query = "What is the document about?"
+    docs = retriever.invoke(query)
 
-#     print(f"Query: {query}")
-#     for i, doc in enumerate(docs):
-#         print(f"\nDocument {i + 1}:")
-#         print(f"Source: {doc.metadata['source']}, Page: {doc.metadata['page']}")
-#         print(f"Content: {doc.page_content[:500]}...")  # Print first 500 characters
+    print(f"Query: {query}")
+    for i, doc in enumerate(docs):
+        print(f"\nDocument {i + 1}:")
+        print(f"Source: {doc.metadata['source']}, Page: {doc.metadata['page']}")
+        print(f"Content: {doc.page_content[:500]}...")  # Print first 500 characters

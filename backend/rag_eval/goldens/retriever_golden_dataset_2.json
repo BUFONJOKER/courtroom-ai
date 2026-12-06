@@ -1,0 +1,95 @@
+[
+  {
+    "id": "Q001",
+    "query": "Which law was Richard Crafts charged under, and what offense does the dossier say it covered?",
+    "ideal_answer": "He was charged with murder under Connecticut General Statutes § 53a-54a(a), which the dossier describes as intentional homicide.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf"
+  },
+  {
+    "id": "Q002",
+    "query": "In the 2020 RAG paper, what does the system use as its parametric memory and its non-parametric memory?",
+    "ideal_answer": "Its parametric memory is a pretrained sequence-to-sequence generator, implemented with BART; its non-parametric memory is a dense vector index of Wikipedia accessed through a retriever.",
+    "source": "NeurIPS-2020-retrieval-augmented-generation-for-knowledge-intensive-nlp-tasks-Paper.pdf"
+  },
+  {
+    "id": "Q003",
+    "query": "How do RAG-Sequence and RAG-Token differ in how they use retrieved passages, and when does the paper say they become equivalent?",
+    "ideal_answer": "RAG-Sequence uses the same retrieved document to generate the whole output sequence, while RAG-Token can marginalize over a different document for each output token. They are equivalent for sequence classification when the target class is treated as a one-token sequence.",
+    "source": "NeurIPS-2020-retrieval-augmented-generation-for-knowledge-intensive-nlp-tasks-Paper.pdf"
+  },
+  {
+    "id": "Q004",
+    "query": "What model did CRAG use for its retrieval evaluator, and how did it score the relevance of retrieved documents?",
+    "ideal_answer": "CRAG initialized and fine-tuned a T5-large retrieval evaluator. For each question, it paired the question with each retrieved document individually and predicted a relevance score for each question-document pair.",
+    "source": "corrective_rag_paper.pdf"
+  },
+  {
+    "id": "Q005",
+    "query": "How did the first trial end, and what were the outcome and sentence at the retrial?",
+    "ideal_answer": "The 1988 New London trial ended in a hung-jury mistrial after an 11-to-1 vote. At the Norwalk retrial, the jury found Crafts guilty on November 21, 1989; on January 9, 1990, he was sentenced to 50 years in prison.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf"
+  },
+  {
+    "id": "Q006",
+    "query": "With no complete body recovered, what findings did investigators use to identify Helle's remains and support the conclusion that they had been processed by a woodchipper?",
+    "ideal_answer": "A porcelain-and-metal dental crown matched Helle's dental records through radiographs and distinctive casting flaws. Investigators also recovered hair, a fingernail, 87 bone fragments, and tissue and fat matched to her; the bone fragments showed high-velocity mechanical shearing consistent with woodchipper blades.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf"
+  },
+  {
+    "id": "Q007",
+    "query": "How do the woodchipper and truck rentals, the snowplow driver's sighting, and Crafts's explanation of the rentals fit together—and what contradicted his explanation?",
+    "ideal_answer": "On November 20, 1986, Crafts rented a Brush Bandit woodchipper and a U-Haul truck. During the night of November 20–21, snowplow driver Joseph Hine saw a U-Haul towing a woodchipper near the Silver Bridge. Crafts said he had rented the equipment to clear storm-downed limbs, but investigators found that no limbs had fallen on his property.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf"
+  },
+  {
+    "id": "Q008",
+    "query": "When CRAG's evaluator is unsure whether retrieved documents are useful, what information does the system pass to the generator, and why does the paper include this middle-ground action?",
+    "ideal_answer": "For an Ambiguous result, CRAG refines the retrieved documents into internal knowledge, also searches the web using rewritten queries to obtain external knowledge, and combines both for the generator. The paper says this intermediate action avoids forcing a hard correct-or-incorrect decision when confidence is uncertain and reduces reliance on the evaluator's accuracy.",
+    "source": "corrective_rag_paper.pdf"
+  },
+  {
+    "id": "Q009",
+    "query": "How did CRAG obtain positive and negative examples for training its retrieval evaluator, and how did the evaluator compare with the tested ChatGPT approaches on PopQA?",
+    "ideal_answer": "For PopQA, the paper used each question's gold subject Wikipedia title as a high-quality, though not necessarily fully relevant, positive signal; negative examples were randomly sampled retrieved documents that were similar to the query but irrelevant. The evaluator achieved 84.3% accuracy, compared with 58.0% for ChatGPT, 62.4% for ChatGPT-CoT, and 64.7% for ChatGPT few-shot.",
+    "source": "corrective_rag_paper.pdf"
+  },
+  {
+    "id": "Q010",
+    "query": "What did the original RAG paper's retrieval ablations show about learning the retriever, and where did BM25 perform better than RAG's dense retriever?",
+    "ideal_answer": "Learning the retriever improved results over freezing it across the evaluated tasks. Replacing RAG's dense retriever with BM25 performed worse on the other tasks but better on FEVER, which the authors attributed to FEVER's entity-centric claims being well suited to word-overlap retrieval; they also highlighted learned retrieval as especially important for open-domain QA.",
+    "source": "NeurIPS-2020-retrieval-augmented-generation-for-knowledge-intensive-nlp-tasks-Paper.pdf"
+  },
+  {
+    "id": "Q011",
+    "query": "How did the CRAG study distinguish gains from its correction mechanism from gains due simply to adding web results, and what did its component ablations suggest?",
+    "ideal_answer": "The authors also supplied standard RAG and Self-RAG with web-search knowledge so they could compare systems with the same scope of retrieved knowledge. Web supplementation alone gave limited improvements, while CRAG and Self-CRAG outperformed the corresponding web-supplemented baselines in all reported cases. Separately, removing document refinement, query rewriting, or web-knowledge selection reduced performance, indicating that each operation contributed to knowledge use.",
+    "source": "corrective_rag_paper.pdf"
+  },
+  {
+    "id": "Q012",
+    "query": "Compare how the original RAG models combine retrieved passages with how CRAG responds when retrieval is judged unreliable. What happens in RAG-Sequence versus RAG-Token, and what does CRAG do when every retrieved document scores below its lower threshold?",
+    "ideal_answer": "RAG-Sequence marginalizes over retrieved documents while using the same document for every token in an output; RAG-Token can use a different document for each token. CRAG labels retrieval Incorrect when all document scores are below the lower threshold, discards those documents, rewrites the question for web search, and gives the resulting external knowledge to the generator.",
+    "source": [
+      "NeurIPS-2020-retrieval-augmented-generation-for-knowledge-intensive-nlp-tasks-Paper.pdf",
+      "corrective_rag_paper.pdf"
+    ]
+  },
+  {
+    "id": "Q013",
+    "query": "Reconstruct the evidence trail from Helle's last confirmed appearance to the search focus at Silver Bridge. Which events were witnessed, and how did Crafts's explanation of the equipment compare with what investigators found?",
+    "ideal_answer": "Pan Am coworkers last saw Helle when they dropped her at home at about 7 p.m. on November 18, 1986. At about 6 a.m. the next morning, nanny Dawn Marie Thomas said Crafts told her he was taking Helle and the children to his sister's home because the power was out; Helle was not with them on arrival. Rental records showed that Crafts obtained a woodchipper and U-Haul on November 20, and snowplow driver Joseph Hine saw a U-Haul towing a woodchipper near Silver Bridge during the night of November 20–21, identifying the search area. Crafts said the equipment was for clearing storm-downed limbs, but investigators found no fallen limbs on his property.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf"
+  },
+  {
+    "id": "Q014",
+    "query": "What three main issues did Crafts raise on appeal, how did the Connecticut Supreme Court resolve each, and what was its overall decision?",
+    "ideal_answer": "Crafts challenged the refusal to instruct the jury on lesser-included manslaughter offenses, admission of his \"Let them dive\" statement, and the handling of pretrial publicity and venue. The Court found no evidentiary basis for a lesser mental state, upheld the statement as an admission showing consciousness of guilt, and concluded that moving the retrial to Norwalk and conducting individual voir dire sufficiently addressed publicity. On July 6, 1993, the Court affirmed the conviction 4–1.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf"
+  },
+  {
+    "id": "Q015",
+    "query": "At what exact time does the dossier say Richard Crafts struck Helle? Give the specific time recorded for the assault.",
+    "ideal_answer": "The dossier does not give an exact time for the assault. It records Helle's last confirmed sighting at about 7 p.m. on November 18, 1986, and the nanny's account of Crafts waking her at about 6 a.m. on November 19, but those are surrounding events, not a recorded time of the assault.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf"
+  }
+]

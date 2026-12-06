@@ -1,0 +1,62 @@
+[
+  {
+    "id": "Q001",
+    "query": "The case says no complete corpse was recovered. How did prosecutors still establish that a murder had occurred, and what did the Supreme Court ultimately do with the conviction?",
+    "ideal_answer": "The prosecution established that a death occurred through criminal agency using microscopic trace remains, forensic odontology, and circumstantial purchase and witness records, despite the absence of a complete corpse. The jury convicted Richard Crafts, and the Supreme Court of Connecticut affirmed the conviction 4–1 on July 6, 1993.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf"
+  },
+  {
+    "id": "Q002",
+    "query": "I’m trying to keep the people in this case straight: who was Helle Crafts, who was Richard Crafts, and what occupations did the document associate with each of them?",
+    "ideal_answer": "Helle Lorck Nielsen Crafts was the 39-year-old victim and a Pan American World Airways flight attendant. Richard Bunel Crafts, her husband and the defendant, was 48 at arrest, a commercial pilot for Eastern Air Lines, and a part-time Southbury police officer.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf"
+  },
+  {
+    "id": "Q003",
+    "query": "Which Connecticut law did the case identify as the basis for the murder charge, and how did the document describe the offense covered by that provision?",
+    "ideal_answer": "Richard Crafts was charged with murder in violation of Connecticut General Statutes section 53a-54a(a), identified in the document as intentional homicide.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf"
+  },
+  {
+    "id": "Q004",
+    "query": "Before Helle disappeared, what unusual household items did Richard Crafts acquire, when did he acquire them, and how did prosecutors use those purchases in their account of the case?",
+    "ideal_answer": "On November 17, 1986, Richard Crafts bought a large chest freezer and new bed linens or a comforter, despite the household already having a functioning freezer. The State treated these transactions as evidence of advance preparation before Helle's return and the homicide.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf"
+  },
+  {
+    "id": "Q005",
+    "query": "Can you reconstruct the last reported time Helle was seen alive and the next morning’s explanation to the nanny? Include where Helle was supposedly going and what the nanny found when they arrived.",
+    "ideal_answer": "Pan Am coworkers dropped Helle at her Newtown driveway at about 7:00 p.m. on November 18, 1986. At about 6:00 a.m. on November 19, Richard woke the nanny, Dawn Marie Thomas, and said he was taking Helle and the children to his sister Karen Rodgers' home in Westport because the power was out, but Helle was not with him when they arrived.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf"
+  },
+  {
+    "id": "Q006",
+    "query": "Several kinds of evidence were recovered around Lake Zoar. Which findings identified Helle or indicated how the remains were processed, and what connected the recovered chainsaw to Richard Crafts?",
+    "ideal_answer": "Searchers recovered a dental crown matched to Helle's dental records, along with 2,660 strands of blonde hair, a severed fingernail, 87 bone fragments, and about three ounces of tissue and fat matched to her; the fragments showed mechanical shearing consistent with woodchipper blades. A recovered Stihl chainsaw had Helle-matching tissue, hair, and blue nightgown fibers in its teeth. Chemical etching restored its filed-off serial number, which matched a chainsaw Richard Crafts had purchased.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf"
+  },
+  {
+    "id": "Q007",
+    "query": "What did investigators find on the bedroom mattress and carpet, and what did the blood-spatter analysis indicate about the victim’s position and the number of blows?",
+    "ideal_answer": "Human blood of Type O-positive was found on the side of the master bedroom mattress, and the blood-spatter trajectory indicated that the victim was struck at least twice with a blunt object while standing or kneeling beside the bed. The carpet area had also been removed.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf"
+  },
+  {
+    "id": "Q008",
+    "query": "The first trial did not produce a conviction. What happened in that trial, where and when was the retrial held, and what verdict and sentence followed?",
+    "ideal_answer": "The first trial in New London in May through July 1988 ended in a hung-jury mistrial with an 11-to-1 vote. At the retrial in Norwalk, which began in November 1989, Richard Crafts was found guilty on November 21, 1989, and Judge Martin L. Nigro sentenced him to 50 years imprisonment on January 9, 1990.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf"
+  },
+  {
+    "id": "Q009",
+    "query": "On appeal, the defense challenged the jury instructions, a statement about the Lake Zoar search, and the trial venue. What was the Court’s response to each challenge, and what reasons did it give?",
+    "ideal_answer": "The defense argued for lesser-included manslaughter instructions, challenged admission of Richard Crafts' \"Let them dive\" statement, and sought relief concerning pretrial publicity and venue. The Supreme Court rejected all three challenges in a 4-to-1 decision: it found no evidentiary basis for a lesser mental state, treated the statement as a consciousness-of-guilt admission, and found the Norwalk transfer and extensive voir dire sufficient.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf"
+  },
+  {
+    "id": "Q010",
+    "query": "Did the Supreme Court require every individual inference to be proved beyond a reasonable doubt? Explain how it compared circumstantial evidence with direct evidence and described the combined proof needed for conviction.",
+    "ideal_answer": "The Court stated that circumstantial evidence has the same probative force as direct evidence. It held that the jury need not find every subordinate inference proved beyond a reasonable doubt if the cumulative evidence establishes guilt beyond a reasonable doubt.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf"
+  }
+]
