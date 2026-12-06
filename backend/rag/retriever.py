@@ -97,19 +97,28 @@ def get_retriever(
 
     return vectorstore.as_retriever(search_kwargs={"k": 4})
 
-if __name__ == "__main__":
-    folder_path = "rag/data"
+def build_retriever_from_folder(folder_path: str = "rag/data"):
+    """
+    Build a retriever from the PDF files in the specified folder.
+    """
     pdf_files = load_pdfs_from_folder(folder_path)
     chunks = load_and_split_pdfs(pdf_files)
-    # print(f"Loaded and split {len(chunks)} chunks from {len(pdf_files)} PDF files.")
     retriever = get_retriever(chunks)
+    return retriever
 
-    # Test the retriever
-    query = "What is the document about?"
-    docs = retriever.invoke(query)
+# if __name__ == "__main__":
+#     folder_path = "rag/data"
+#     pdf_files = load_pdfs_from_folder(folder_path)
+#     chunks = load_and_split_pdfs(pdf_files)
+#     # print(f"Loaded and split {len(chunks)} chunks from {len(pdf_files)} PDF files.")
+#     retriever = get_retriever(chunks)
 
-    print(f"Query: {query}")
-    for i, doc in enumerate(docs):
-        print(f"\nDocument {i + 1}:")
-        print(f"Source: {doc.metadata['source']}, Page: {doc.metadata['page']}")
-        print(f"Content: {doc.page_content[:500]}...")  # Print first 500 characters
+#     # Test the retriever
+#     query = "What is the document about?"
+#     docs = retriever.invoke(query)
+
+#     print(f"Query: {query}")
+#     for i, doc in enumerate(docs):
+#         print(f"\nDocument {i + 1}:")
+#         print(f"Source: {doc.metadata['source']}, Page: {doc.metadata['page']}")
+#         print(f"Content: {doc.page_content[:500]}...")  # Print first 500 characters

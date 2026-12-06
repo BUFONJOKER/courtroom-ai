@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "charset-normalizer>=3.5.3",
+    "deepeval>=4.3.7",
     "ipykernel>=7.4.0",
     "ipywidgets>=8.1.9",
     "langchain-chroma>=1.2.0",
