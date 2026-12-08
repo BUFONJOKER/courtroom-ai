@@ -79,21 +79,23 @@ def get_retriever(
     """
     Get a retriever from the vectorstore if it exists, else create a new one from the provided chunks.
     """
-    settings = get_settings()
-    embeddings = OpenAIEmbeddings(
-        model="text-embedding-3-small",
-        api_key=settings.openai_api_key,
-    )
-    vectorstore = Chroma(
-        persist_directory=persist_directory,
-        embedding_function=embeddings,
-        collection_name=collection_name,
-    )
+    # Check if the vectorstore already exists
+    if os.path.exists(persist_directory) and os.listdir(persist_directory):
+        settings = get_settings()
+        embeddings = OpenAIEmbeddings(
+            model="text-embedding-3-small",
+            api_key=settings.openai_api_key,
+        )
+        vectorstore = Chroma(
+            persist_directory=persist_directory,
+            embedding_function=embeddings,
+            collection_name=collection_name,
+        )
+    else:
+        vectorstore = create_retriever_from_texts(
+            chunks, persist_directory=persist_directory, collection_name=collection_name
+        )
 
-    if not vectorstore.get(include=[])["ids"]:
-        if not chunks:
-            raise ValueError("Cannot initialize an empty vector store without document chunks.")
-        vectorstore.add_documents(chunks)
 
     return vectorstore.as_retriever(search_kwargs={"k": 4})
 
