@@ -2,6 +2,7 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from model.llm import create_llm
 
+
 def create_rag_generator(llm):
     """
     Create and return a RAG generator chain using the provided LLM.
@@ -11,20 +12,25 @@ def create_rag_generator(llm):
     - ``context``: The information the LLM should use to answer the question.
     - ``question``: The user's question.
     """
-    prompt = ChatPromptTemplate.from_messages([
-        (
-            "system",
-            "You are a helpful assistant. Answer the user's question using ONLY the provided context. "
-            "If the answer is not in the context, say 'I do not have enough information to answer that.'\n\n"
-            "Context:\n{context}",
-        ),
-        ("human", "{question}"),
-    ])
+    prompt = ChatPromptTemplate.from_messages(
+        [
+            (
+                "system",
+                "You are a helpful assistant. Answer the user's question using ONLY the provided context. "
+                "If the answer is not in the context, say 'I do not have enough information to answer that.'\n\n"
+                "Context:\n{context}",
+            ),
+            ("human", "{question}"),
+        ]
+    )
+
+    str_output_parser = StrOutputParser()
 
     # Create the generator chain
-    rag_generator = prompt | llm | StrOutputParser()
+    rag_generator = prompt | llm | str_output_parser
 
     return rag_generator
+
 
 if __name__ == "__main__":
     # Create the LLM instance
@@ -34,7 +40,7 @@ if __name__ == "__main__":
     rag_generator = create_rag_generator(llm)
 
     # Example usage
-    context = "The capital of Bangladesh is Dhaka."
+    context = "The capital of France is Dhaka."
     question = "What is the capital of France?"
     answer = rag_generator.invoke({"context": context, "question": question})
-    print(answer)  
+    print(answer)
