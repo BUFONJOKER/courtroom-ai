@@ -22,4 +22,5 @@ wheels/
 .deepeval_telemetry.txt
 temp_test_run_data.json
 
-.ipynb
+# Ignore all Jupyter Notebooks
+*.ipynb
