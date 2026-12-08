@@ -37,4 +37,4 @@ if __name__ == "__main__":
     context = "The capital of Bangladesh is Dhaka."
     question = "What is the capital of France?"
     answer = rag_generator.invoke({"context": context, "question": question})
-    print(answer)  # Output: The capital of France is Paris.from langchain_core.output_parsers import StrOutputParser
+    print(answer)  
