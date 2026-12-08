@@ -2,11 +2,11 @@ import json
 from pathlib import Path
 from typing import List
 
-import confident_trace as ct
+# import confident_trace as ct
 from deepeval import evaluate
 from deepeval.metrics import ContextualPrecisionMetric, ContextualRecallMetric
 from deepeval.test_case import LLMTestCase, RetrievedContextData
-from rag.retriever import build_retriever_from_folder
+from rag.retriever import create_rag_retriever
 
 GOLDEN_PATH = "rag_eval/goldens/retriever_golden_dataset_2.json"
 OUTPUT_PATH = Path("rag_eval/results/retriever_eval_results_2.json")
@@ -26,7 +26,7 @@ HYPERPARAMETERS = {
 with open(GOLDEN_PATH, encoding="utf-8") as f:
     golden_dataset = json.load(f)
 
-retriever = build_retriever_from_folder("rag/data")
+retriever = create_rag_retriever("rag/data")
 
 test_cases: List[LLMTestCase] = []
 

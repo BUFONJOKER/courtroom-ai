@@ -2,9 +2,14 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from model.llm import create_llm
 
-def create_rag_generator(llm) -> StrOutputParser:
+def create_rag_generator(llm):
     """
     Create and return a RAG generator chain using the provided LLM.
+
+    The generator expects a dictionary with these keys when invoked:
+
+    - ``context``: The information the LLM should use to answer the question.
+    - ``question``: The user's question.
     """
     prompt = ChatPromptTemplate.from_messages([
         (
@@ -21,15 +26,15 @@ def create_rag_generator(llm) -> StrOutputParser:
 
     return rag_generator
 
-# if __name__ == "__main__":
-#     # Create the LLM instance
-#     llm = create_llm()
+if __name__ == "__main__":
+    # Create the LLM instance
+    llm = create_llm()
 
-#     # Create the RAG generator
-#     rag_generator = create_rag_generator(llm)
+    # Create the RAG generator
+    rag_generator = create_rag_generator(llm)
 
-#     # Example usage
-#     context = "The capital of Bangladesh is Dhaka."
-#     question = "What is the capital of France?"
-#     answer = rag_generator.invoke({"context": context, "question": question})
-#     print(answer)  # Output: The capital of France is Paris.
+    # Example usage
+    context = "The capital of Bangladesh is Dhaka."
+    question = "What is the capital of France?"
+    answer = rag_generator.invoke({"context": context, "question": question})
+    print(answer)  # Output: The capital of France is Paris.

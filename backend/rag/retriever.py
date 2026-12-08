@@ -97,7 +97,7 @@ def get_retriever(
 
     return vectorstore.as_retriever(search_kwargs={"k": 4})
 
-def build_retriever_from_folder(folder_path: str = "rag/data"):
+def create_rag_retriever(folder_path: str = "rag/data"):
     """
     Build a retriever from the PDF files in the specified folder.
     """
