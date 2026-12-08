@@ -1,0 +1,92 @@
+[
+  {
+    "id": "Q001",
+    "query": "What citation identifies the Connecticut Supreme Court’s decision in State v. Crafts?",
+    "golden_context": "Case Citation & Disposition State v. Crafts, 226 Conn. 237, 627 A.2d 877 (Supreme Court of Connecticut, July 6, 1993) — Conviction Affirmed (4–1)",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf, page 1"
+  },
+  {
+    "id": "Q002",
+    "query": "Under which Connecticut statutory provision was Richard Crafts charged with murder?",
+    "golden_context": "Offense & Statutory Charge Murder in violation of Connecticut General Statutes § 53a-54a(a) (Intentional Homicide)",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf, page 1"
+  },
+  {
+    "id": "Q003",
+    "query": "What parameter size does the paper report for CRAG’s retrieval evaluator?",
+    "golden_context": "Compared with the critic model of Self-RAG (Asai et al., 2024) that instruction-tuned LLaMA-2 (7B), the evaluator designed in CRAG demonstrates the advantages of being quite lightweight (0.77B).",
+    "source": "corrective_rag_paper.pdf, page 4"
+  },
+  {
+    "id": "Q004",
+    "query": "What sequence links Crafts’s November 17 freezer purchase to the later disposal-equipment evidence near Silver Bridge, and what relevance does the dossier assign to the advance purchase?",
+    "golden_context": "Prior to Helle's return from an international flight from Frankfurt, West Germany, Richard Crafts engaged in a sequence of documented financial and equipment transactions that formed the circumstantial backbone of the State's premeditation case. On November 17, 1986, Crafts purchased a large chest freezer using a credit card, even though the household already owned a functioning freezer.\n\nNov. 20, 1986 Crafts rents a heavy-duty Brush Bandit woodchipper and a U-Haul moving truck in Bethel, CT. Rental agency receipts signed by Richard Crafts; confirms possession of industrial disposal equipment.\n\nNov. 20–21, 1986 (03:00–04:00) Town snowplow driver Joseph Hine observes a U-Haul truck towing a woodchipper parked near the Silver Bridge over the Housatonic River / Lake Zoar during the storm. Eyewitness testimony of Joseph Hine; directly pinpointed the exact riverbank search sector for State Police.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf, pages 1–2"
+  },
+  {
+    "id": "Q005",
+    "query": "How do CRAG’s Correct, Incorrect, and Ambiguous actions differ in how they use retrieved and external knowledge before generation?",
+    "golden_context": "The relevance score is quantified into a total of three confidence degrees and then triggered the corresponding actions: {Correct, Incorrect, Ambiguous} (Section 4.3). If the action Correct is triggered, the retrieved documents will be refined into more precise knowledge strips. This refinement operation involves knowledge decomposition, filter, and recomposition (Section 4.4). If the action Incorrect is triggered, the retrieved documents will be discarded. Instead, web searches are resorted to and regarded as complementary knowledge sources for corrections (Section 4.5).\n\nEventually, when it cannot confidently make a correct or incorrect judgment, a soft and balanced action Ambiguous which combines both of them is triggered.",
+    "source": "corrective_rag_paper.pdf, page 3"
+  },
+  {
+    "id": "Q006",
+    "query": "How does document use in RAG-Sequence differ from RAG-Token during generation, and what capability does that give RAG-Token?",
+    "golden_context": "RAG-Sequence Model The RAG-Sequence model uses the same retrieved document to generate the complete sequence.\n\nRAG-Token Model In the RAG-Token model we can draw a different latent document for each target token and marginalize accordingly. This allows the generator to choose content from several documents when producing an answer.",
+    "source": "NeurIPS-2020-retrieval-augmented-generation-for-knowledge-intensive-nlp-tasks-Paper.pdf, page 3"
+  },
+  {
+    "id": "Q007",
+    "query": "How do the recovered dental crown and biological trace evidence complement one another in establishing Helle Crafts’s death and what the remains indicate about their processing?",
+    "golden_context": "Single porcelain-and-metal dental crown recovered from Lake Zoar riverbank Matched via dental radiographs and unique metallurgical casting flaws to Helle Crafts' dental records, legally establishing proof of death.\n\n2,660 strands of blonde hair, a severed fingernail, 87 bone fragments, and ~3 ounces of human tissue/fat Blood typing (Type O), hair microscopy, and tissue analysis matched Helle Crafts; fragments exhibited high-velocity mechanical shearing consistent with woodchipper blades.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf, page 3"
+  },
+  {
+    "id": "Q008",
+    "query": "How do the equipment timeline and Crafts’s explanations about Helle’s absence and the woodchipper reinforce one another as evidence in the investigation?",
+    "golden_context": "Nov. 20, 1986 Crafts rents a heavy-duty Brush Bandit woodchipper and a U-Haul moving truck in Bethel, CT. Rental agency receipts signed by Richard Crafts; confirms possession of industrial disposal equipment.\n\nNov. 20–21, 1986 (03:00–04:00) Town snowplow driver Joseph Hine observes a U-Haul truck towing a woodchipper parked near the Silver Bridge over the Housatonic River / Lake Zoar during the storm. Eyewitness testimony of Joseph Hine; directly pinpointed the exact riverbank search sector for State Police.\n\nCrafts variously told acquaintances that Helle was visiting her mother in Denmark, that she was vacationing with a friend in the Canary Islands, and that she had abruptly abandoned her children without taking her passport or luggage. When questioned about renting the woodchipper during a November blizzard, Crafts claimed he was clearing tree limbs downed by the storm; however, investigators verified that no tree limbs had fallen on his property.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf, pages 2, 4"
+  },
+  {
+    "id": "Q009",
+    "query": "How does CRAG turn a retrieved document into internal knowledge, from deciding how to segment it through filtering and recomposing its contents?",
+    "golden_context": "Given a retrieved relevant document, a decompose-\nthen-recompose knowledge refinement method is designed to further extract the most critical knowledge strips in it. To obtain fine-grained retrieval results, we segmented the retrieved results into internal strips. If a retrieved result is as short as one or two sentences, it is regarded as an individual strip, otherwise, retrieval documents are required to be split into smaller units which generally consist of a few sentences according to the total length.\n\nThen, the retrieval evaluator fine-tuned in Section 4.2 is employed to calculate the relevance score of each knowledge strip. Based on these scores, irrelevant knowledge strips are filtered out, while relevant ones are recomposed via concatenation in order, namely internal knowledge.",
+    "source": "corrective_rag_paper.pdf, page 6"
+  },
+  {
+    "id": "Q010",
+    "query": "When retrieved documents are judged irrelevant, how does CRAG obtain external knowledge, and how does it address the risk that web results may be unreliable?",
+    "golden_context": "Incorrect Besides, a retrieval is assumed Incorrect when the confidence scores of all retrieved documents are below the lower threshold. This indicates that all retrieved documents are considered irrelevant, which are unhelpful for generation. Once the knowledge from the retrieval results is judged to be inaccurate, it is unwise to still get stuck in it, which is likely to result in fabricated facts. Therefore, we need to seek new sources of knowledge for correction. Here, web search is introduced to search from the Internet.\n\nSince retrieval from static and limited corpora can only return sub-optimal documents in terms of scope and diversity, large-scale web searches are integrated as a strategic extension of RAG. Specifically, the inputs are rewritten into queries composed of keywords by ChatGPT. Considering that knowledge from large-scale web searches could introduce biases or unreliable information, authoritative and regulated web pages like Wikipedia are preferred, which can significantly help mitigate these issues.",
+    "source": "corrective_rag_paper.pdf, pages 5–6"
+  },
+  {
+    "id": "Q011",
+    "query": "How did the prosecution establish corpus delicti without a complete corpse, and what standard did the Supreme Court apply to the cumulative evidence?",
+    "golden_context": "State v. Crafts marked the first murder conviction in Connecticut history obtained without a complete corpse. The prosecution established corpus delicti (proof that a death occurred through criminal agency) exclusively through microscopic trace remains, forensic odontology, and circumstantial purchase/witness records.\n\nSingle porcelain-and-metal dental crown recovered from Lake Zoar riverbank Matched via dental radiographs and unique metallurgical casting flaws to Helle Crafts' dental records, legally establishing proof of death.\n\nThe Supreme Court of Connecticut reaffirmed that under state law, circumstantial evidence carries the same probative force as direct evidence, and that a jury need not find every subordinate inference proved beyond a reasonable doubt so long as the cumulative evidence establishes guilt beyond a reasonable doubt.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf, pages 2–4"
+  },
+  {
+    "id": "Q012",
+    "query": "Why did CRAG use an Ambiguous action instead of forcing uncertain retrieval cases into Correct or Incorrect, and what experimental finding supports that design?",
+    "golden_context": "Preliminary experiments of employing only the Correct and Incorrect actions show that the efficacy of CRAG was easily affected by the accuracy of the retrieval evaluator. The reason might be the distinct knowledge switch for all input cases, regardless of the level of confidence in their judgment. The design of the Ambiguous action significantly helps to mitigate the dependence on the accuracy of the retrieval evaluator.\n\nFrom these results, it can be seen that there was a performance drop no matter which action was removed, illustrating that each action contributed to improving the robustness of generation.",
+    "source": "corrective_rag_paper.pdf, pages 5, 8"
+  },
+  {
+    "id": "Q013",
+    "query": "For a document scored 0.80, which action would CRAG trigger for PopQA versus Biography, and why should the same score not be assigned the same action across those datasets?",
+    "golden_context": "If the confidence score is higher than the upper threshold, the retrieved document is identified as Correct, while identified as Incorrect if below the lower threshold. Otherwise, a more soft and intermediate action, i.e., Ambiguous is executed.\n\nAt inference, the evaluator scored the relevance from -1 to 1 for each document. The two confidence thresholds for triggering one of the three actions were set empirically. Specifically, they were set as (0.59, -0.99) in PopQA, (0.5, -0.91) in PubQA and Arc-Challenge, as well as (0.95, -0.91) in Biography.",
+    "source": "corrective_rag_paper.pdf, pages 5, 15"
+  },
+  {
+    "id": "Q014",
+    "query": "What do the matching-period and mismatched-period results in the world-leader experiment show about updating RAG’s knowledge by replacing its index?",
+    "golden_context": "We prepare a list of 82 world leaders who had changed between these dates and use a template “Who is {position}?”\n\nRAG answers 70% correctly using the 2016 index for 2016 world leaders and 68% using the 2018 index for 2018 world leaders. Accuracy with mismatched indices is low (12% with the 2018 index and 2016 leaders, 4% with the 2016 index and 2018 leaders). This shows we can update RAG’s world knowledge by simply replacing its non-parametric memory.",
+    "source": "NeurIPS-2020-retrieval-augmented-generation-for-knowledge-intensive-nlp-tasks-Paper.pdf, pages 7–8"
+  },
+  {
+    "id": "Q015",
+    "query": "Based exclusively on these passages, what numerical score did CRAG achieve on TriviaQA?",
+    "golden_context": "CRAG was evaluated on four datasets, including PopQA (short-form generation), Biography (long-form generation), PubHealth (true-or-false question), and Arc-Challenge (multiple-choice question). Accuracy was adopted as the evaluation metric for PopQA, PubHealth, and Arc-Challenge. FactScore was adopted as the evaluation metric for Biography.\n\nPopQA Bio Pub ARC\nMethod (Accuracy) (FactScore) (Accuracy) (Accuracy)\nLLaMA2-hf-7b\nRAG 50.5 44.9 48.9 43.4\nCRAG 54.9 47.7 59.5 53.7",
+    "source": "corrective_rag_paper.pdf, pages 6–7"
+  }
+]
