@@ -3,9 +3,9 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 import os
 from langchain_core.documents import Document
 from langchain_chroma import Chroma
-from langchain_openai import OpenAIEmbeddings
+from model.embedding_model import create_embedding_model
 # from dotenv import load_dotenv
-from config import get_settings
+# from config import get_settings
 
 
 # Load all the pdfs in the data folder
@@ -55,11 +55,9 @@ def create_retriever_from_texts(
     """
     Create a retriever from the provided chunks and persist it to the specified directory.
     """
-    settings = get_settings()  # Use the settings from config.py
-    embeddings = OpenAIEmbeddings(
-        model="text-embedding-3-small",
-        api_key=settings.openai_api_key,
-    )
+
+    embeddings = create_embedding_model()
+
     vectorstore = Chroma.from_documents(
         documents=chunks,
         embedding=embeddings,
@@ -81,11 +79,9 @@ def get_retriever(
     """
     # Check if the vectorstore already exists
     if os.path.exists(persist_directory) and os.listdir(persist_directory):
-        settings = get_settings()
-        embeddings = OpenAIEmbeddings(
-            model="text-embedding-3-small",
-            api_key=settings.openai_api_key,
-        )
+
+        embeddings = create_embedding_model()
+        
         vectorstore = Chroma(
             persist_directory=persist_directory,
             embedding_function=embeddings,
