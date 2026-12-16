@@ -68,7 +68,7 @@ def run(rag):
 if __name__ == "__main__":
     llm = create_llm()  # or "openai" based on your preference
     embedding_model = create_embedding_model()
-
+    #second time with k = 2
     rag_pipeline = RAGPipeline(embedding_model, "rag/data", llm)
 
     # Uses JUDGE_PROVIDER from .env by default, or pass judge_provider="openai" / "ollama" to override

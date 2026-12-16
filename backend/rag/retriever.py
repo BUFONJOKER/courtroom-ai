@@ -4,6 +4,7 @@ import os
 from langchain_core.documents import Document
 from langchain_chroma import Chroma
 from model.embedding_model import create_embedding_model
+
 # from dotenv import load_dotenv
 # from config import get_settings
 
@@ -20,13 +21,12 @@ def load_pdfs_from_folder(folder_path: str) -> list[str]:
     return pdf_files
 
 
-
 def load_and_split_pdfs(pdf_files: list[str]) -> list[Document]:
     """
     Load and split the provided PDF files into chunks of text.
     """
     chunks: list[Document] = []
-    text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
+    text_splitter = RecursiveCharacterTextSplitter(chunk_size=600, chunk_overlap=100)
 
     for pdf_file in pdf_files:
 
@@ -49,8 +49,11 @@ def load_and_split_pdfs(pdf_files: list[str]) -> list[Document]:
     return chunks
 
 
-def create_retriever_from_texts(embedding_model,
-    chunks : list[Document], persist_directory : str ="rag/chroma_db", collection_name : str ="courtroom_ai"
+def create_retriever_from_texts(
+    embedding_model,
+    chunks: list[Document],
+    persist_directory: str = "rag/chroma_db",
+    collection_name: str = "courtroom_ai",
 ):
     """
     Create a retriever from the provided chunks and persist it to the specified directory.
@@ -65,14 +68,17 @@ def create_retriever_from_texts(embedding_model,
         collection_name=collection_name,
     )
 
-    retriever = vectorstore.as_retriever(search_kwargs={"k": 4})
+    retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
 
     return retriever
 
 
 # write code to use embeddings if the vectorstore already exists, else create a new one
-def get_retriever(embedding_model,
-    chunks : list[Document], persist_directory : str ="rag/chroma_db", collection_name : str ="courtroom_ai"
+def get_retriever(
+    embedding_model,
+    chunks: list[Document],
+    persist_directory: str = "rag/chroma_db",
+    collection_name: str = "courtroom_ai",
 ):
     """
     Get a retriever from the vectorstore if it exists, else create a new one from the provided chunks.
@@ -87,15 +93,20 @@ def get_retriever(embedding_model,
             embedding_function=embedding_model,
             collection_name=collection_name,
         )
+        return vectorstore.as_retriever(search_kwargs={"k": 3})
     else:
-        vectorstore = create_retriever_from_texts(
-            chunks, persist_directory=persist_directory, collection_name=collection_name
+        return create_retriever_from_texts(
+            embedding_model,
+            chunks,
+            persist_directory=persist_directory,
+            collection_name=collection_name,
         )
 
 
-    return vectorstore.as_retriever(search_kwargs={"k": 4})
-
-def create_rag_retriever(embedding_model, folder_path: str = "rag/data", ):
+def create_rag_retriever(
+    embedding_model,
+    folder_path: str = "rag/data",
+):
     """
     Build a retriever from the PDF files in the specified folder.
     """
@@ -104,13 +115,14 @@ def create_rag_retriever(embedding_model, folder_path: str = "rag/data", ):
     retriever = get_retriever(embedding_model, chunks)
     return retriever
 
+
 if __name__ == "__main__":
     folder_path = "rag/data"
     embedding_model = create_embedding_model()
     pdf_files = load_pdfs_from_folder(folder_path)
     chunks = load_and_split_pdfs(pdf_files)
     # print(f"Loaded and split {len(chunks)} chunks from {len(pdf_files)} PDF files.")
-    retriever = get_retriever(embedding_model,chunks)
+    retriever = get_retriever(embedding_model, chunks)
 
     # Test the retriever
     query = "What is the document about?"
