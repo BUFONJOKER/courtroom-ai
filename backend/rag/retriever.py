@@ -49,18 +49,18 @@ def load_and_split_pdfs(pdf_files: list[str]) -> list[Document]:
     return chunks
 
 
-def create_retriever_from_texts(
+def create_retriever_from_texts(embedding_model,
     chunks : list[Document], persist_directory : str ="rag/chroma_db", collection_name : str ="courtroom_ai"
 ):
     """
     Create a retriever from the provided chunks and persist it to the specified directory.
     """
 
-    embeddings = create_embedding_model()
+    # embeddings = create_embedding_model()
 
     vectorstore = Chroma.from_documents(
         documents=chunks,
-        embedding=embeddings,
+        embedding=embedding_model,
         persist_directory=persist_directory,
         collection_name=collection_name,
     )
@@ -71,7 +71,7 @@ def create_retriever_from_texts(
 
 
 # write code to use embeddings if the vectorstore already exists, else create a new one
-def get_retriever(
+def get_retriever(embedding_model,
     chunks : list[Document], persist_directory : str ="rag/chroma_db", collection_name : str ="courtroom_ai"
 ):
     """
@@ -80,11 +80,11 @@ def get_retriever(
     # Check if the vectorstore already exists
     if os.path.exists(persist_directory) and os.listdir(persist_directory):
 
-        embeddings = create_embedding_model()
-        
+        # embeddings = create_embedding_model()
+
         vectorstore = Chroma(
             persist_directory=persist_directory,
-            embedding_function=embeddings,
+            embedding_function=embedding_model,
             collection_name=collection_name,
         )
     else:
@@ -95,21 +95,22 @@ def get_retriever(
 
     return vectorstore.as_retriever(search_kwargs={"k": 4})
 
-def create_rag_retriever(folder_path: str = "rag/data"):
+def create_rag_retriever(embedding_model, folder_path: str = "rag/data", ):
     """
     Build a retriever from the PDF files in the specified folder.
     """
     pdf_files = load_pdfs_from_folder(folder_path)
     chunks = load_and_split_pdfs(pdf_files)
-    retriever = get_retriever(chunks)
+    retriever = get_retriever(embedding_model, chunks)
     return retriever
 
 if __name__ == "__main__":
     folder_path = "rag/data"
+    embedding_model = create_embedding_model()
     pdf_files = load_pdfs_from_folder(folder_path)
     chunks = load_and_split_pdfs(pdf_files)
     # print(f"Loaded and split {len(chunks)} chunks from {len(pdf_files)} PDF files.")
-    retriever = get_retriever(chunks)
+    retriever = get_retriever(embedding_model,chunks)
 
     # Test the retriever
     query = "What is the document about?"

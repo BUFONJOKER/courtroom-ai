@@ -22,7 +22,7 @@ The local Chroma database is stored in `rag/chroma_db/`. If it does not exist, t
 
 ## Requirements
 
-- Python 3.11 or newer
+- Python 3.13 or newer
 - [uv](https://docs.astral.sh/uv/)
 - An OpenAI API key with access to the configured models
 

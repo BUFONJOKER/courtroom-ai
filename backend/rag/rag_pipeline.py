@@ -2,24 +2,24 @@ from rag.retriever import create_rag_retriever
 from rag.format_retriever_chunks import format_docs
 from rag.generator import create_rag_generator
 from model.llm import create_llm
+from model.embedding_model import create_embedding_model
 
 
 class RAGPipeline:
-    '''
+    """
     A class that encapsulates the RAG (Retrieval-Augmented Generation) pipeline.
-    '''
+    """
 
-    def __init__(self, folder_path: str, llm):
-        self.retriever = create_rag_retriever(folder_path)
+    def __init__(self, embedding_model, folder_path: str, llm):
+        self.retriever = create_rag_retriever(embedding_model, folder_path)
         self.format_docs = format_docs
         self.generator = create_rag_generator(llm)
 
     def invoke(self, query: str) -> dict:
-        '''
+        """
         Invokes the RAG pipeline with a given query.
         and returns a dictionary containing the answer, context, and formatted context.
-        '''
-
+        """
 
         # Step 1: Retrieve relevant documents
         retrieved_docs = self.retriever.invoke(query)
@@ -42,8 +42,9 @@ class RAGPipeline:
 if __name__ == "__main__":
     folder_path = "rag/data"
     llm = create_llm()
+    embedding_model = create_embedding_model()
 
-    rag_pipeline = RAGPipeline(folder_path, llm)
+    rag_pipeline = RAGPipeline(embedding_model, folder_path, llm)
 
     query = "Define corrective rag?"
     result = rag_pipeline.invoke(query)
