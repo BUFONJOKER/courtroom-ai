@@ -1,6 +1,6 @@
 # Courtroom AI
 
-Courtroom AI aims to make legal case documents easier to explore through an AI-powered virtual courtroom. Users will be able to ask questions about case materials and receive answers grounded in relevant source documents.
+Courtroom AI is an AI-powered virtual courtroom simulation designed to recreate a real court hearing. A case brings together an accused person, prosecutor, defense attorney, judge, and witnesses to take part in the proceedings.
 
 ## Project status
 
