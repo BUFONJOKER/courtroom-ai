@@ -1,6 +1,10 @@
 from langchain_openai import ChatOpenAI
 from config import get_settings
 from langchain_core.output_parsers import StrOutputParser
+from typing import Literal
+
+# from langchain_ollama import ChatOllama
+
 
 def create_llm() -> ChatOpenAI:
     """
@@ -10,8 +14,8 @@ def create_llm() -> ChatOpenAI:
 
     llm = ChatOpenAI(
         model="gpt-6-luna",
-        reasoning_effort="none", # Optional: disables reasoning tokens for lower cost & faster RAG responses
-        api_key=settings.openai_api_key
+        reasoning_effort="none",  # Optional: disables reasoning tokens for lower cost & faster RAG responses
+        api_key=settings.openai_api_key.get_secret_value(),
     )
 
     return llm
