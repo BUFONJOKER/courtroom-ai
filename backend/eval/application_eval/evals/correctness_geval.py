@@ -4,6 +4,7 @@ from typing import List
 from deepeval import evaluate
 from deepeval.evaluate import DisplayConfig
 from deepeval.metrics import GEval
+from deepeval.metrics.g_eval import Rubric
 from deepeval.test_case import LLMTestCase, SingleTurnParams
 
 from model.embedding_model import create_embedding_model
@@ -52,6 +53,21 @@ def run(rag):
             "A factually accurate answer must score at least 0.9 even if it is shorter or covers fewer points than the expected output.",
             "Do NOT deduct for brevity, missing elaboration, or omitted points --- omissions are not errors here.",
             "Additional correct information must NEVER lower the score.",
+            "Reserve low scores for answers that state something contradictory or factually incorrect.",
+        ],
+        rubric=[
+            Rubric(
+                score_range=(9, 10),
+                expected_outcome="All stated claims are factually correct and consistent with the expected output. No contradictions. Brevity is fine.",
+            ),
+            Rubric(
+                score_range=(5, 8),
+                expected_outcome="Mostly correct but contains one minor inaccuracy or slightly imprecise claim.",
+            ),
+            Rubric(
+                score_range=(0, 4),
+                expected_outcome="Contains a clear factual error or a claim that contradicts the expected output.",
+            ),
         ],
         evaluation_params=[
             SingleTurnParams.ACTUAL_OUTPUT,
@@ -72,7 +88,7 @@ def run(rag):
             file_type="md",
             file_output_dir=f"eval/application_eval/results/correctness_geval",
         ),
-        hyperparameters={"threshold": THRESHOLD, "judge_model": JUDGE_MODEL}
+        hyperparameters={"threshold": THRESHOLD, "judge_model": JUDGE_MODEL},
     )
 
 
