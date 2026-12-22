@@ -1,0 +1,80 @@
+# eval_rag_pipeline.py
+import json
+from typing import List
+from deepeval import evaluate
+from deepeval.evaluate import DisplayConfig
+from deepeval.metrics import GEval
+from deepeval.test_case import LLMTestCase, LLMTestCaseParams
+
+from model.embedding_model import create_embedding_model
+from model.llm import create_llm
+from rag.rag_pipeline import RAGPipeline
+
+GOLDEN_PATH = "rag_eval/goldens/generator/generator_golden_dataset.json"
+THRESHOLD = 0.7
+JUDGE_MODEL = "gpt-6-luna"  # Use OpenAI's GPT-6 Luna for evaluation
+
+
+
+
+def run(rag):
+    # settings = get_settings()
+    # active_provider = judge_provider or settings.judge_provider
+
+    # 1. LOAD queries
+    with open(GOLDEN_PATH, encoding="utf-8") as f:
+        golden_dataset = json.load(f)
+
+    small_dataset = golden_dataset[:5]  # For quick testing, use a smaller subset if needed
+    # 2. RUN THE INJECTED PIPELINE per query
+    test_cases: List[LLMTestCase] = []
+    for g in small_dataset:
+        result = rag.invoke(g["query"])
+
+        test_cases.append(
+            LLMTestCase(
+                input=g["query"],
+                actual_output=result["answer"],
+                expected_output=g["ideal_answer"],
+            )
+        )
+
+    # 3. INITIALIZE JUDGE & THE THREE TRIAD METRICS
+    # judge_llm = get_judge_model(active_provider)
+
+    correctness_metric = GEval(
+        name="correctness",
+        evaluation_steps=[
+            "Compare only the factual claims in the actual output against the expected output.",
+            "A claim is wrong only if it CONTRADICTS the expected output or is factually false. Judge truth, not completeness.",
+            "A factually accurate answer must score at least 0.9 even if it is shorter or covers fewer points than the expected output.",
+            "Do NOT deduct for brevity, missing elaboration, or omitted points --- omissions are not errors here.",
+            "Additional correct information must NEVER lower the score.",
+        ],
+        evaluation_params=[LLMTestCaseParams.INPUT, LLMTestCaseParams.ACTUAL_OUTPUT, LLMTestCaseParams.EXPECTED_OUTPUT],
+        threshold=THRESHOLD,
+        model=JUDGE_MODEL,
+        strict_mode=False,
+    )
+
+    # 4. EVALUATE
+    evaluate(
+        test_cases=test_cases,
+        metrics=[correctness_metric],
+        display_config=DisplayConfig(
+            results_folder="eval/application_eval/results",
+            results_subfolder=f"correctness_geval",
+            file_type="md",
+            file_output_dir=f"eval/application_eval/results/correctness_geval",
+        ),
+    )
+
+
+if __name__ == "__main__":
+    llm = create_llm()  # or "openai" based on your preference
+    embedding_model = create_embedding_model()
+    #second time with k = 2
+    rag_pipeline = RAGPipeline(embedding_model, "rag/data", llm)
+
+    # Uses JUDGE_PROVIDER from .env by default, or pass judge_provider="openai" / "ollama" to override
+    run(rag_pipeline)
