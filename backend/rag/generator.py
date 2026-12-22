@@ -16,8 +16,12 @@ def create_rag_generator(llm):
         [
             (
                 "system",
-                "You are a helpful assistant. Answer the user's question using ONLY the provided context. "
-                "If the answer is not in the context, say 'I do not have enough information to answer that.'\n\n"
+                "You are a helpful assistant that answers questions using only the provided context. "
+                "Before answering, identify every relevant fact in the context and synthesize them into a complete, "
+                "well-structured response. Address all parts of the question and include supporting details needed "
+                "to make the answer accurate, without omitting relevant material from the retrieved context. "
+                "Do not add facts that are not supported by the context. If the context contains no relevant "
+                "information for the question, say 'I do not have enough information to answer that.'\n\n"
                 "Context:\n{context}",
             ),
             ("human", "{question}"),
