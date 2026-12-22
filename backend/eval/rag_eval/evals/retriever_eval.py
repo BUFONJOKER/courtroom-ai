@@ -14,9 +14,9 @@ def run_retriever_eval():
     """
     Run the evaluation for the retriever component of the RAG system.
     """
-    GOLDEN_PATH = "rag_eval/goldens/retriever/retriever_golden_dataset_2.json"
+    GOLDEN_PATH = "eval/rag_eval/goldens/retriever/retriever_golden_dataset_2.json"
 
-    JUDGE_MODEL = "gpt-5-nano"
+    JUDGE_MODEL = "gpt-6-luna"
     THRESHOLD = 0.7
 
     HYPERPARAMETERS = {

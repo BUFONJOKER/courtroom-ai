@@ -16,8 +16,8 @@ def run_gnerator_eval():
     Run the evaluation for the generator component of the RAG system.
     """
 
-    GOLDEN_PATH = "rag_eval/goldens/generator/generator_golden_dataset.json"
-    JUDGE_MODEL = "gpt-5-nano"
+    GOLDEN_PATH = "eval/rag_eval/goldens/generator/generator_golden_dataset.json"
+    JUDGE_MODEL = "gpt-6-luna"
     THRESHOLD = 0.7
 
     with open(GOLDEN_PATH, encoding="utf-8") as f:
@@ -58,6 +58,7 @@ def run_gnerator_eval():
             file_type="md",
             file_output_dir="rag_eval/results/generator",
         ),
+        hyperparameters={"threshold": THRESHOLD, "judge_model": JUDGE_MODEL}
     )
 
 

@@ -14,7 +14,7 @@ from model.embedding_model import create_embedding_model
 from model.llm import create_llm
 from rag.rag_pipeline import RAGPipeline
 
-GOLDEN_PATH = "rag_eval/goldens/generator/generator_golden_dataset.json"
+GOLDEN_PATH = "eval/rag_eval/goldens/generator/generator_golden_dataset.json"
 THRESHOLD = 0.7
 JUDGE_MODEL = "gpt-6-luna"  # Use OpenAI's GPT-6 Luna for evaluation
 
@@ -62,6 +62,7 @@ def run(rag):
             file_type="md",
             file_output_dir=f"rag_eval/results/rag_pipeline",
         ),
+        hyperparameters={"threshold": THRESHOLD, "judge_model": JUDGE_MODEL}
     )
 
 

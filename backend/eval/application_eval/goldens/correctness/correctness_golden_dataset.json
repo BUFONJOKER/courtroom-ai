@@ -1,0 +1,32 @@
+[
+  {
+    "id": "C001",
+    "question": "What are the three retrieval-quality actions used by Corrective Retrieval Augmented Generation (CRAG), and what knowledge sources does each action use?",
+    "ideal_answer": "CRAG uses Correct, Incorrect, and Ambiguous actions based on confidence scores from a lightweight retrieval evaluator. When the action is Correct, the retrieved documents are refined into relevant knowledge strips; when it is Incorrect, the retrieved documents are discarded and web search is used for external knowledge; and when it is Ambiguous, refined internal knowledge and external web-search knowledge are combined.",
+    "source": "corrective_rag_paper.pdf"
+  },
+  {
+    "id": "C002",
+    "question": "How does CRAG refine a retrieved document before passing knowledge to the generator?",
+    "ideal_answer": "CRAG first decomposes a retrieved document into knowledge strips. A fine-tuned retrieval evaluator scores each strip for relevance to the query; irrelevant strips are filtered out, and the remaining relevant strips are recomposed in order as internal knowledge. Short documents of one or two sentences may be treated as individual strips, while longer documents are divided into smaller units.",
+    "source": "corrective_rag_paper.pdf"
+  },
+  {
+    "id": "C003",
+    "question": "What are RAG-Sequence and RAG-Token, and how do they differ in their use of retrieved documents?",
+    "ideal_answer": "RAG-Sequence treats a retrieved document as one latent variable and uses the same document to generate the complete output sequence. RAG-Token can draw a different latent document for each target token and marginalizes over the document-conditioned token probabilities. The retrieval is based on a dense passage retriever, while generation is performed by a pretrained encoder-decoder model.",
+    "source": "NeurIPS-2020-retrieval-augmented-generation-for-knowledge-intensive-nlp-tasks-Paper.pdf"
+  },
+  {
+    "id": "C004",
+    "question": "What two memory components does the original RAG framework combine, and how can its knowledge be updated without retraining?",
+    "ideal_answer": "The RAG framework combines parametric memory, represented by a pretrained and fine-tuned seq2seq model such as BART, with non-parametric memory, represented by a dense vector index of Wikipedia passages. Its knowledge can be updated by replacing or swapping the document index at test time, without retraining the parametric generator.",
+    "source": "NeurIPS-2020-retrieval-augmented-generation-for-knowledge-intensive-nlp-tasks-Paper.pdf"
+  },
+  {
+    "id": "C005",
+    "question": "What evidence established that Helle Crafts was killed and supported Richard B. Crafts's murder conviction?",
+    "ideal_answer": "The prosecution reconstructed the homicide from trace and circumstantial evidence rather than a complete corpse. A porcelain-and-metal dental crown matched Helle Crafts's dental records, and recovered human tissue, a severed fingernail, blonde hair, bone fragments, blood, and blue nightgown fibers were associated with her. Blood on the bedroom mattress was Type O-positive and blood-spatter evidence indicated she was struck at least twice; a chainsaw recovered from Lake Zoar had tissue and hair embedded in its teeth, and its restored serial number matched a chainsaw purchased by Crafts. The advance purchase of a chest freezer, rental of a woodchipper and truck, and conflicting statements about Helle's whereabouts and the equipment further supported the conviction.",
+    "source": "Case File - State of Connecticut v. Richard B. Crafts.pdf"
+  }
+]
