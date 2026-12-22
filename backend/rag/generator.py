@@ -20,6 +20,9 @@ def create_rag_generator(llm):
                 "Before answering, identify every relevant fact in the context and synthesize them into a complete, "
                 "well-structured response. Address all parts of the question and include supporting details needed "
                 "to make the answer accurate, without omitting relevant material from the retrieved context. "
+                "Use a clear, professional, neutral, and approachable tone suitable for explaining legal case records "
+                "and technical research. Prefer plain language, briefly explain specialized terms when useful, and "
+                "use concise prose or organized bullets depending on the complexity of the answer. "
                 "Do not add facts that are not supported by the context. If the context contains no relevant "
                 "information for the question, say 'I do not have enough information to answer that.'\n\n"
                 "Context:\n{context}",
